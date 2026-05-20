@@ -1,0 +1,154 @@
+{% extends 'dummy.html' %}
+
+{% block title %}
+<title>User Login</title>
+{% endblock %}
+
+{% block body_block %}
+
+<style>
+
+    .login-card{
+
+        width: 400px;
+
+        margin: 60px auto;
+
+        padding: 30px;
+
+        border-radius: 20px;
+
+        background: rgba(255,255,255,0.12);
+
+        backdrop-filter: blur(12px);
+
+        box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+    }
+
+    .login-title{
+
+        text-align: center;
+
+        font-size: 34px;
+
+        font-weight: bold;
+
+        margin-bottom: 25px;
+
+        background: linear-gradient(
+            90deg,
+            red,
+            orange,
+            yellow,
+            lime,
+            cyan,
+            blue,
+            violet,
+            red
+        );
+
+        background-size: 400%;
+
+        -webkit-background-clip: text;
+
+        -webkit-text-fill-color: transparent;
+
+        animation: rgbAnimation 6s linear infinite;
+    }
+
+    @keyframes rgbAnimation{
+
+        0%{
+            background-position: 0%;
+        }
+
+        100%{
+            background-position: 400%;
+        }
+    }
+
+    form label{
+
+        color: white;
+
+        font-size: 16px;
+
+        font-weight: bold;
+    }
+
+    form input{
+
+        width: 100%;
+
+        padding: 10px;
+
+        border: none;
+
+        border-radius: 10px;
+
+        margin-top: 8px;
+
+        margin-bottom: 18px;
+
+        font-size: 14px;
+    }
+
+    .btn-login{
+
+        width: 100%;
+
+        padding: 11px;
+
+        border: none;
+
+        border-radius: 10px;
+
+        font-size: 17px;
+
+        font-weight: bold;
+
+        color: white;
+
+        background: linear-gradient(to right, #00c6ff, #0072ff);
+
+        transition: 0.3s;
+    }
+
+    .btn-login:hover{
+
+        transform: scale(1.02);
+
+        background: linear-gradient(to right, #ff416c, #ff4b2b);
+
+        box-shadow: 0px 0px 12px cyan;
+    }
+
+</style>
+
+<div class="login-card">
+
+    <h1 class="login-title">
+        User Login
+    </h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Username</label>
+
+        <input type="text" name="username">
+
+        <label>Password</label>
+
+        <input type="password" name="password">
+
+        <input type="submit"
+               value="Login"
+               class="btn-login">
+
+    </form>
+
+</div>
+
+{% endblock %}  

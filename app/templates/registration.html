@@ -1,0 +1,169 @@
+{% extends 'dummy.html' %}
+
+{% block title %}
+<title>Registration</title>
+{% endblock %}
+
+{% block body_block %}
+
+<style>
+
+    .register-card{
+
+        width: 420px;
+        margin: 40px auto;
+        padding: 28px;
+
+        border-radius: 20px;
+
+        background: rgba(255,255,255,0.12);
+
+        backdrop-filter: blur(12px);
+
+        box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+    }
+
+    .register-title{
+
+        text-align: center;
+
+        font-size: 32px;
+
+        font-weight: bold;
+
+        margin-bottom: 22px;
+
+        background: linear-gradient(
+            90deg,
+            red,
+            orange,
+            yellow,
+            lime,
+            cyan,
+            blue,
+            violet,
+            red
+        );
+
+        background-size: 400%;
+
+        -webkit-background-clip: text;
+
+        -webkit-text-fill-color: transparent;
+
+        animation: rgbAnimation 6s linear infinite;
+    }
+
+    @keyframes rgbAnimation{
+
+        0%{
+            background-position: 0%;
+        }
+
+        100%{
+            background-position: 400%;
+        }
+    }
+
+    form p{
+
+        color: white;
+
+        font-size: 15px;
+
+        font-weight: bold;
+    }
+
+    form input{
+
+        width: 100%;
+
+        padding: 10px;
+
+        border: none;
+
+        border-radius: 10px;
+
+        margin-top: 6px;
+
+        margin-bottom: 15px;
+
+        font-size: 14px;
+    }
+
+    form textarea{
+
+        width: 100%;
+
+        height: 70px;
+
+        padding: 10px;
+
+        border: none;
+
+        border-radius: 10px;
+
+        margin-top: 6px;
+
+        margin-bottom: 15px;
+
+        font-size: 14px;
+
+        resize: none;
+    }
+
+    .btn-register{
+
+        width: 100%;
+
+        padding: 11px;
+
+        border: none;
+
+        border-radius: 10px;
+
+        font-size: 17px;
+
+        font-weight: bold;
+
+        color: white;
+
+        background: linear-gradient(to right, #ff416c, #ff4b2b);
+
+        transition: 0.3s;
+    }
+
+    .btn-register:hover{
+
+        transform: scale(1.02);
+
+        background: linear-gradient(to right, #00c6ff, #0072ff);
+
+        box-shadow: 0px 0px 12px cyan;
+    }
+
+</style>
+
+<div class="register-card">
+
+    <h1 class="register-title">
+        Registration
+    </h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ EUMFO.as_p }}
+
+        {{ EPMFO.as_p }}
+
+        <input type="submit"
+               value="Register"
+               class="btn-register">
+
+    </form>
+
+</div>
+
+{% endblock %}
